@@ -1,0 +1,38 @@
+---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
+import StatusBadge from "@ui/StatusBadge.astro";
+
+export interface Props {
+  title: string;
+  summary?: string;
+  status: string;
+  speaker?: string;
+  synchId: string;
+  timestampLabel: string;
+  Content?: unknown;
+}
+
+const { title, summary = "", status, speaker = "ROOT//", synchId, timestampLabel, Content } = Astro.props as Props;
+---
+
+<details class="log-entry">
+  <summary>
+    <span>
+      <span class="log-entry__title">{title}</span>
+      {summary && <span class="log-entry__summary">{summary}</span>}
+    </span>
+    <span class="log-entry__meta">
+      <StatusBadge status={status} />
+      <span>{synchId}</span>
+    </span>
+  </summary>
+  <div class="log-entry__body">
+    <p class="meta-line">{timestampLabel} / {speaker}</p>
+    {Content && <Content />}
+  </div>
+</details>

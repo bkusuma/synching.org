@@ -1,0 +1,15 @@
+# Copyright (c) 2026 bkusuma.
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+node_path: "/archive/"
+label: "/archive"
+access_level: 0
+is_riddle_node: false
+hint_text: "MARA VOSS// We did not build a vault. We built an argument."
+description: "Project notes, cast rules, and clue rails."
+status: "visible"
+panel_title: "ARCHIVE// project brief"
+panel_copy: "The archive tells you what it thinks it was for. The notes tell you what it actually became."
+cta_label: "OPEN ARCHIVE NOTES"
+cta_href: "/archive/"

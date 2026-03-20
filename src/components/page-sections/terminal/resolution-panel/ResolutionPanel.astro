@@ -1,0 +1,50 @@
+---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
+import TerminalFrame from "@ui/TerminalFrame.astro";
+
+export interface Props {
+  heading: string;
+  intro: string;
+  cleanTitle: string;
+  cleanBody: string;
+  preserveTitle: string;
+  preserveBody: string;
+}
+
+const { heading, intro, cleanTitle, cleanBody, preserveTitle, preserveBody } = Astro.props as Props;
+---
+
+<section class="shell shell--narrow stack-lg">
+  <TerminalFrame
+    path="/system/h-layer-restored"
+    title={heading}
+    status="resolution pending"
+  >
+    <div class="resolution-panel">
+      <p>{intro}</p>
+      <div class="cluster">
+        <a class="button" href="#clean-archive">View clean archive</a>
+        <a class="button button--primary" href="#witness-preserved">Mark unresolved</a>
+      </div>
+
+      <div class="resolution-panel__default">
+        <p class="meta-line">Choose whether the archive finishes the argument or leaves the contradiction visible.</p>
+      </div>
+
+      <section class="resolution-panel__state" id="clean-archive">
+        <h3>{cleanTitle}</h3>
+        <p>{cleanBody}</p>
+      </section>
+
+      <section class="resolution-panel__state" id="witness-preserved">
+        <h3>{preserveTitle}</h3>
+        <p>{preserveBody}</p>
+      </section>
+    </div>
+  </TerminalFrame>
+</section>

@@ -1,0 +1,63 @@
+---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
+import { Image } from "astro:assets";
+import MetaSteganography from "@narrative/MetaSteganography.astro";
+import TerminalFrame from "@ui/TerminalFrame.astro";
+import heroImage from "@assets/images/synching-hero.webp";
+import { renderMarkdown } from "@lib/markdown";
+
+export interface Props {
+  eyebrow?: string;
+  heading: string;
+  summary: string;
+  primaryLabel: string;
+  primaryLink: string;
+  secondaryLabel?: string;
+  secondaryLink?: string;
+  bootLines?: string[];
+}
+
+const { eyebrow = "", heading, summary, primaryLabel, primaryLink, secondaryLabel, secondaryLink, bootLines = [] } = Astro.props as Props;
+---
+
+<section class="landing-hero shell">
+  <div class="landing-hero__copy">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{heading}</h1>
+    <div class="lede" set:html={renderMarkdown(summary)} />
+    <div class="cluster">
+      <a class="button button--primary" href={primaryLink}>{primaryLabel}</a>
+      {secondaryLabel && secondaryLink && <a class="button" href={secondaryLink}>{secondaryLabel}</a>}
+    </div>
+    <MetaSteganography
+      visible="Majority alignment is not equivalent to erasure."
+      hidden="H-LAYER"
+    />
+  </div>
+
+  <TerminalFrame
+    path="/boot"
+    title="Recovery image mounted"
+    status="fictional archival reconstruction"
+    class="landing-hero__terminal"
+  >
+    <Image
+      src={heroImage}
+      alt="A decommissioned terminal interface with layered sync logs and a dim witness token prompt"
+      width={1440}
+      height={900}
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+      class="hero-image"
+    />
+    <ol class="boot-lines">
+      {bootLines.map((line) => <li>{line}</li>)}
+    </ol>
+  </TerminalFrame>
+</section>

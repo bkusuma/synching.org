@@ -1,0 +1,44 @@
+---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
+export interface Props {
+  path?: string;
+  title?: string;
+  status?: string;
+  compact?: boolean;
+  headingTag?: "h1" | "h2" | "h3";
+  class?: string;
+}
+
+const {
+  path = "/root",
+  title,
+  status,
+  compact = false,
+  headingTag = "h2",
+  class: className,
+} = Astro.props as Props;
+const HeadingTag = headingTag;
+---
+
+<section class:list={["terminal-frame", compact && "terminal-frame--compact", className]}>
+  <div class="terminal-frame__chrome">
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+    <p>{path}</p>
+  </div>
+  {(title || status) && (
+    <header class="terminal-frame__header">
+      {title && <HeadingTag>{title}</HeadingTag>}
+      {status && <p class="meta-line">{status}</p>}
+    </header>
+  )}
+  <div class="terminal-frame__body">
+    <slot />
+  </div>
+</section>

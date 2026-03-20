@@ -1,0 +1,83 @@
+---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
+import RiddleWrapper from "@narrative/RiddleWrapper.astro";
+import LogEntry from "@ui/LogEntry.astro";
+import TerminalFrame from "@ui/TerminalFrame.astro";
+import { formatTimestamp, sortByTimestampDescending } from "@lib/format";
+import { getCollection, render } from "astro:content";
+
+export interface Props {
+  heading: string;
+  prompt: string;
+  hint: string;
+  acceptedHeading: string;
+  acceptedNote: string;
+  revealLink: string;
+  revealLabel: string;
+}
+
+const { heading, prompt, hint, acceptedHeading, acceptedNote, revealLink, revealLabel } = Astro.props as Props;
+const hiddenEntries = sortByTimestampDescending((await getCollection("logs")).filter((entry) => entry.data.status === "hidden")).slice(0, 3);
+const renderedEntries = await Promise.all(
+  hiddenEntries.map(async (entry) => {
+    const rendered = await render(entry);
+
+    return {
+      entry,
+      Content: rendered.Content,
+    };
+  })
+);
+---
+
+<section class="shell stack-lg">
+  <RiddleWrapper comment="the missing H remains the brake">
+    <TerminalFrame
+      path="/root/.witness"
+      title={heading}
+      status="restricted / sequence-sensitive"
+    >
+      <div class="witness-gate">
+        <label class="field-label" for="witness-token">{prompt}</label>
+        <input
+          id="witness-token"
+          name="witness-token"
+          type="text"
+          class="terminal-input"
+          placeholder="enter restored subsystem"
+          pattern="([Hh]-?[Ll][Aa][Yy][Ee][Rr])|([Ww][Ii][Tt][Nn][Ee][Ss][Ss])|([Hh]uman[ -]?[Ww]itness)"
+          aria-describedby="witness-token-hint"
+          autocomplete="off"
+          required
+        />
+        <p id="witness-token-hint" class="meta-line">{hint}</p>
+
+        <div class="unlock-panel">
+          <h3>{acceptedHeading}</h3>
+          <p>{acceptedNote}</p>
+          <p>
+            <a class="button button--primary" href={revealLink}>{revealLabel}</a>
+          </p>
+          <div class="stack-md">
+            {renderedEntries.map(({ entry, Content }) => (
+              <LogEntry
+                title={entry.data.title}
+                summary={entry.data.summary}
+                status={entry.data.status}
+                speaker={entry.data.speaker}
+                synchId={entry.data.synch_id}
+                timestampLabel={formatTimestamp(entry.data.timestamp)}
+                Content={Content}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </TerminalFrame>
+  </RiddleWrapper>
+</section>

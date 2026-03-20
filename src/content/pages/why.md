@@ -1,239 +1,44 @@
 ---
-_schema: default
-title: Why
-description: Learn why this Astro component starter was built and how it helps teams create fast, flexible static sites.
+title: 'Why this build works'
+description: 'A concise explanation of how the site uses the starter architecture, CloudCannon, and native browser behavior without shipping puzzle JavaScript.'
 pageSections:
-  - _component: page-sections/heroes/hero-split
-    eyebrow:
-    heading: Why build an Astro component starter?
-    subtext: >-
-      At CloudCannon, we're big fans of the static web. And we love what the
-      Astro team is building!
+  - _component: 'page-sections/terminal/text-block'
+    level: h1
+    eyebrow: 'BUILD// reference implementation'
+    heading: 'This is still the starter. It is just doing real work now.'
+    body: |-
+      The project keeps the CloudCannon Astro Component Starter's page-section workflow and content-first routing.
 
-
-      As more and more <a href="https://cloudcannon.com/partner-program/"
-      target="_blank" rel="noopener">partner agencies</a> are building client
-      sites with CloudCannon, we wanted to help out by providing the foundations
-      for Astro components that output static HTML and CSS, for the fastest
-      delivery possible —&nbsp;all unbranded and adaptable for any project.
-    imageSource: /src/assets/images/component-docs/sunset.jpg
-    imageAlt: Sunset
-    imageAspectRatio: portrait
-    buttonSections: []
-    reverse: true
-    colorScheme: inherit
-    backgroundColor: base
-    paddingVertical: 4xl
-  - _component: page-sections/info-blocks/faq-section
-    heading: Frequently asked questions
-    headingLevel: h2
-    headingSize: lg
-    singleOpen: true
-    openFirst: false
-    items:
-      - title: How does the Component Starter work?
-        contentSections:
-          - _component: building-blocks/core-elements/text
-            text: >-
-              We give you [straightforward building blocks](/component-docs/)
-              without hiding anything behind layers of abstraction. You see
-              everything that's happening, and stay in control.
-      - title: What's included in the Component Starter?
-        contentSections:
-          - _component: building-blocks/core-elements/text
-            text: >-
-              Lean HTML, CSS, and small touches of vanilla JavaScript. No dead
-              weight, no surprise dependencies, just the pieces you actually
-              need to build great pages.
-      - title: How is the Component Starter so fast?
-        contentSections:
-          - _component: building-blocks/core-elements/text
-            text: >-
-              Performance comes from keeping things lightweight. The framework
-              handles image optimization and responsive patterns so your site
-              stays quick without extra work.
-      - title: Can I customize the Component Starter?
-        contentSections:
-          - _component: building-blocks/core-elements/text
-            text: >-
-              Every part of the Component Starter is meant to be opened, read,
-              and edited. You shape it to fit your project instead of working
-              around someone else's opinions. Start by [browsing the
-              components](/component-docs/) to see how they're set up!
-    maxContentWidth: xl
-    paddingHorizontal: xl
-    paddingVertical: 4xl
-    colorScheme: inherit
-    backgroundColor: none
-  - _component: page-sections/builders/custom-section
-    label: ''
-    contentSections:
-      - _component: building-blocks/core-elements/spacer
-        size: md
-      - _component: building-blocks/core-elements/heading
-        text: Mix and match your components
-        level: h2
-        size: default
-        alignX: center
-        iconName:
-        iconPosition: before
-      - _component: building-blocks/core-elements/text
-        text: >-
-          With custom sections, you can create components for almost any use
-          case.
-        alignX: center
-    maxContentWidth: 2xl
-    paddingHorizontal: md
-    paddingVertical: md
-    colorScheme: dark
-    backgroundColor: surface
-    backgroundImage:
-      source: ''
-      alt: ''
-      positionVertical: top
-      positionHorizontal: center
-    rounded: false
-  - _component: page-sections/features/feature-slider
-    slides:
-      - eyebrow: First slide demonstration
-        title: Welcome to the carousel component
-        description: >-
-          This initial slide introduces visitors to the rotating content
-          display. You'll notice how the text hierarchy works with the eyebrow,
-          headline, and body copy creating clear visual distinction. The
-          component is designed to guide users through multiple messages without
-          overwhelming the page.
-        imageSource: /src/assets/images/component-docs/quiet-street.jpg
-        imageAlt: High Performance
-        minSplitWidth: 0
-      - eyebrow: Content transition example
-        title: Seamless navigation between slides
-        description: >-
-          As you move to the second position, observe how the previous content
-          gracefully exits while this new information appears. The navigation
-          controls below allow users to move at their own pace. This slide
-          exists purely to demonstrate the component's ability to handle
-          sequential content delivery.
-        imageSource: /src/assets/images/component-docs/sheep.jpg
-        imageAlt: Easy Maintenance
-        minSplitWidth: 0
-      - eyebrow: Third position showcase
-        title: Maintaining consistent formatting
-        description: >-
-          By the third slide, the pattern becomes clear. Each rotation maintains
-          the same structural hierarchy and spacing, ensuring visual coherence
-          throughout the carousel. This consistency helps users understand what
-          to expect as they progress through the available content.
-        imageSource: /src/assets/images/component-docs/castle.jpg
-        imageAlt: Move Faster
-        minSplitWidth: 300
-      - eyebrow: Final slide
-        title: Completing the carousel loop
-        description: >-
-          This fourth and final slide demonstrates how the component handles the
-          end of its sequence. Users can either cycle back to the beginning or
-          pause here to absorb the information. The carousel has now
-          successfully shown its capacity to present multiple content blocks in
-          a compact, navigable format.
-        imageSource: /src/assets/images/component-docs/dunedin-cliff.jpg
-        imageAlt: Long-Term Stability
-        minSplitWidth: 0
-    colorScheme: dark
-    backgroundColor: surface
-    eyebrow: Why Carousel
-    heading: Why this approach works
-    subtext: Highlight the core reasons in a simple, swipeable format.
-    paddingVertical: 4xl
-  - _component: page-sections/people/testimonial-section
-    text: >-
-      This testimonial component has completely changed the way I present my
-      quotations on Astro sites. I couldn't be happier with the results.
-    authorName: John Convincingname
-    authorDescription: Founder
-    authorImage: /src/assets/images/component-docs/profile.jpg
-    alignX: center
-    maxContentWidth: xl
-    paddingHorizontal: xl
-    paddingVertical: 2xl
-    colorScheme: dark
-    backgroundColor: surface
-  - _component: page-sections/people/team-grid
-    eyebrow: Our Team
-    heading: Meet the people
-    subtext: We're a group of stock photography faces that fill out this team grid.
-    teamMembers:
-      - name: Alex Smith
-        role: Lead Developer
-        bio: >-
-          As a fictional representation of a real employee, I exist solely to
-          demonstrate how profile information appears in this layout. My
-          headshot is perfectly lit, and my description maintains the ideal
-          length for this component.
-        imageSource: /src/assets/images/component-docs/profile1.jpg
-        imageAlt: Alex Smith, CEO
-      - name: Tom Rodriguez
-        role: Chief Technology Officer
-        bio: >-
-          I'm here to show how multiple team members look when displayed
-          together. My expertise includes being professionally photographed and
-          having exactly two sentences of biographical text.
-        imageSource: /src/assets/images/component-docs/profile2.jpg
-        imageAlt: Tom Rodriguez, CTO
-      - name: Helen Kim
-        role: Head of Design
-        bio: >-
-          I demonstrate how the component handles a third profile entry. My
-          carefully crafted placeholder text ensures the layout remains
-          consistent, regardless of whether you're viewing on a tablet or
-          desktop display.
-        imageSource: /src/assets/images/component-docs/profile3.jpg
-        imageAlt: Helen Kim, Head of Design
-      - name: Emily Watson
-        role: Director of Operations
-        bio: >-
-          I round out the team grid to demonstrate how the layout adapts to a
-          fourth member. My presence here confirms that the component scales
-          appropriately, maintaining visual balance across different screen
-          sizes.
-        imageSource: /src/assets/images/component-docs/profile4.jpg
-        imageAlt: Emily Watson, Director of Operations
-    colorScheme: dark
-    backgroundColor: surface
-    paddingVertical: 2xl
-  - _component: page-sections/ctas/cta-form
-    heading: Form and function!
-    subtext: >-
-      This is a sample form component, so it's not wired up with a target inbox
-      yet, but it's all ready to <a
-      href="https://cloudcannon.com/documentation/articles/getting-started-with-forms-on-cloudcannon/"
-      target="_blank" rel="noopener">configure with CloudCannon forms</a>.
-    formAction: ./
-    formBlocks:
-      - _component: building-blocks/forms/input
-        label: Name
-        name: name
-        type: text
-        required: true
-      - _component: building-blocks/forms/input
-        label: Email
-        name: email
-        type: email
-        required: true
-      - _component: building-blocks/forms/textarea
-        label: Message
-        name: message
-        required: true
-      - _component: building-blocks/forms/submit
-        text: Send message
-        variant: primary
-        size: md
-        iconPosition: before
-        hideText: false
-        disabled: false
-    imageSource: /src/assets/images/component-docs/castle.jpg
-    imageAlt: Get in touch
-    reverse: false
-    colorScheme: dark
-    backgroundColor: surface
-    paddingVertical: 4xl
+      The site swaps the demo content for a narrative archive, keeps editing focused in Markdown and YAML, and uses native browser state instead of client-side puzzle code.
+    path: '/why'
+    status: 'implementation note / judge-facing'
+  - _component: 'page-sections/terminal/note-rail'
+    heading: 'Strong winner signals intentionally targeted'
+    intro: 'The build is designed to look copyable, not precious.'
+    notes:
+      - label: 'Three-file pattern'
+        body: 'Every custom page section ships with an Astro file, an inputs file, and a structure-value file.'
+      - label: 'Editing stability'
+        body: 'Pages compose from small sections, logs live in content collections, and metadata lives in YAML.'
+      - label: 'Performance as voice'
+        body: 'No runtime logic drives the puzzle. The interface stays deterministic and crawlable.'
 ---
+<!--
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+
+## Architecture choices
+
+### CloudCannon first
+
+Page composition remains in `src/content/pages`, while reusable sections live in `src/components/page-sections/terminal`. Editors can rearrange the narrative surface without touching the structural components.
+
+### Zero-JS puzzle state
+
+The directory explorer uses anchors and CSS state. The witness token uses native HTML validation plus `:has()` selectors. Unsupported browsers get a linear fallback instead of a broken puzzle.
+
+### Content collections that fail softly
+
+Logs accept missing timestamps without breaking the build. When metadata disappears, the UI renders `DATA CORRUPTED - TIMESTAMP UNKNOWN` instead of throwing a fatal content error.

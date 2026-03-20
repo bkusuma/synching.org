@@ -1,0 +1,74 @@
+---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
+import DirectoryNode from "@ui/DirectoryNode.astro";
+import TerminalFrame from "@ui/TerminalFrame.astro";
+import { getCollection } from "astro:content";
+
+export interface Props {
+  heading: string;
+  intro: string;
+  visibleCount?: number;
+  hiddenCount?: number;
+  withheldCount?: number;
+  ambientNotices?: string[];
+}
+
+const { heading, intro, visibleCount = 12, hiddenCount = 3, withheldCount = 1, ambientNotices = [] } = Astro.props as Props;
+const nodes = await getCollection("systemNodes");
+const visibleNodes = nodes.filter((node) => node.data.status === "visible" || node.data.status === "withheld" || node.data.status === "restricted");
+---
+
+<section class="shell stack-lg">
+  <TerminalFrame
+    path="/root"
+    title={heading}
+    status={`ROOT// ${visibleCount} visible objects. ${hiddenCount} hidden objects. ${withheldCount} object withheld by consensus.`}
+  >
+    <p>{intro}</p>
+
+    <div class="directory-explorer">
+      <nav aria-label="Directory navigation">
+        <ol class="directory-list">
+          {visibleNodes.map((node) => (
+            <DirectoryNode
+              path={node.data.node_path}
+              label={node.data.label || node.data.node_path}
+              description={node.data.description}
+              hint={node.data.hint_text}
+              status={node.data.status}
+              anchorId={node.slug}
+            />
+          ))}
+        </ol>
+      </nav>
+
+      <div class="directory-panels">
+        <section class="directory-panel directory-panel--default">
+          <h3>ROOT// NOTICE</h3>
+          <p>Read the metadata before the prose. Prose can panic. Metadata usually tattles.</p>
+          <ul class="notice-list">
+            {ambientNotices.map((notice) => <li>{notice}</li>)}
+          </ul>
+        </section>
+
+        {visibleNodes.map((node) => (
+          <section class="directory-panel" id={node.slug}>
+            <h3>{node.data.panel_title || node.data.label || node.data.node_path}</h3>
+            <p>{node.data.panel_copy || node.data.description}</p>
+            {node.data.hint_text && <p class="meta-line">{node.data.hint_text}</p>}
+            {node.data.cta_href && node.data.cta_label && (
+              <p>
+                <a class="button" href={node.data.cta_href}>{node.data.cta_label}</a>
+              </p>
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
+  </TerminalFrame>
+</section>

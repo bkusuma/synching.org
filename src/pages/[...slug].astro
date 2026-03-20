@@ -1,6 +1,10 @@
 ---
-import footerData from "@data/footer.json";
-import mainNavData from "@data/mainNav.json";
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
 import Page from "@layouts/Page.astro";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
@@ -12,11 +16,7 @@ export async function getStaticPaths() {
   const pages = await getCollection("pages");
 
   return pages
-    .filter((page) => {
-      const slug = page.id.replace(/index$/, "");
-
-      return slug !== "blog";
-    })
+    .filter((page) => page.id !== "blog")
     .map((page) => {
       const slug = page.id.replace(/index$/, "");
 
@@ -29,10 +29,8 @@ const { page } = Astro.props;
 const { Content } = await render(page);
 ---
 
-<Page
-  frontmatter={page.data}
-  mainNav={mainNavData}
-  footer={footerData}
->
-  <Content />
+<Page frontmatter={page.data}>
+  <article class="page-copy">
+    <Content />
+  </article>
 </Page>

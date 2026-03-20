@@ -1,0 +1,40 @@
+---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
+import TerminalFrame from "@ui/TerminalFrame.astro";
+import { renderMarkdown } from "@lib/markdown";
+
+export interface Props {
+  eyebrow?: string;
+  heading: string;
+  body: string;
+  path?: string;
+  status?: string;
+  level?: "h1" | "h2";
+}
+
+const {
+  eyebrow = "",
+  heading,
+  body,
+  path = "/system",
+  status = "read-only / not passive",
+  level = "h2",
+} = Astro.props as Props;
+---
+
+<section class="shell shell--narrow stack-lg">
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <TerminalFrame
+    path={path}
+    title={heading}
+    status={status}
+    headingTag={level}
+  >
+    <div class="terminal-copy" set:html={renderMarkdown(body)} />
+  </TerminalFrame>
+</section>

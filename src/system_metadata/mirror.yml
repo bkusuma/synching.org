@@ -1,0 +1,15 @@
+# Copyright (c) 2026 bkusuma.
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+node_path: "/mirror/"
+label: "/mirror"
+access_level: 2
+is_riddle_node: true
+hint_text: "kite// translation: you are near the part they were scared of."
+description: "Restricted mirror path. Withheld by consensus."
+status: "withheld"
+panel_title: "ROOT// ACCESS DENIED. WITNESS TOKEN REQUIRED."
+panel_copy: "Do not hunt for admin credentials. Hunt for the thing the system keeps apologizing for removing."
+cta_label: "ATTEMPT DIRECT ACCESS"
+cta_href: "/system/unlocked-files/"

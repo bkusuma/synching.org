@@ -1,0 +1,53 @@
+---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
+import LogEntry from "@ui/LogEntry.astro";
+import TerminalFrame from "@ui/TerminalFrame.astro";
+import { formatTimestamp, sortByTimestampDescending } from "@lib/format";
+import { getCollection, render } from "astro:content";
+
+export interface Props {
+  heading: string;
+  intro: string;
+  showHidden?: boolean;
+}
+
+const { heading, intro, showHidden = false } = Astro.props as Props;
+const entries = sortByTimestampDescending(
+  (await getCollection("logs")).filter((entry) => (showHidden ? entry.data.status === "hidden" : entry.data.status !== "hidden"))
+);
+const renderedEntries = await Promise.all(
+  entries.map(async (entry) => {
+    const rendered = await render(entry);
+
+    return { entry, Content: rendered.Content };
+  })
+);
+---
+
+<section class="shell stack-lg">
+  <TerminalFrame
+    path={showHidden ? "/system/h-layer-restored" : "/logs"}
+    title={heading}
+    status={showHidden ? "top secret sync logs revealed" : "log index restored"}
+  >
+    <p>{intro}</p>
+    <div class="stack-md">
+      {renderedEntries.map(({ entry, Content }) => (
+        <LogEntry
+          title={entry.data.title}
+          summary={entry.data.summary}
+          status={entry.data.status}
+          speaker={entry.data.speaker}
+          synchId={entry.data.synch_id}
+          timestampLabel={formatTimestamp(entry.data.timestamp)}
+          Content={Content}
+        />
+      ))}
+    </div>
+  </TerminalFrame>
+</section>

@@ -1,0 +1,22 @@
+# Copyright (c) 2026 bkusuma.
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+label: Directory Explorer
+icon: folder
+value:
+  _component: page-sections/terminal/directory-explorer
+  heading: ROOT// /root indexed.
+  intro: Open a directory and compare what the archive shows against what it omits.
+  visibleCount: 12
+  hiddenCount: 3
+  withheldCount: 1
+  ambientNotices:
+    - ROOT// NOTICE: checksum valid; chronology disputed.
+preview:
+  text:
+    - Directory Explorer
+  subtext:
+    - key: heading
+_inputs_from_glob:
+  - /src/components/page-sections/terminal/directory-explorer/directory-explorer.cloudcannon.inputs.yml

@@ -1,0 +1,15 @@
+# Copyright (c) 2026 bkusuma.
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+node_path: "/quarantine/"
+label: "/quarantine"
+access_level: 3
+is_riddle_node: true
+hint_text: "ORIEL// Agreement leaves the cleanest checksum."
+description: "Isolated witness materials and unresolved states."
+status: "restricted"
+panel_title: "QUARANTINE// sealed material"
+panel_copy: "Restricted materials are sealed to prevent narrative contamination. That is the official reason."
+cta_label: "REVIEW FIELD GUIDE"
+cta_href: "/field-guide/"

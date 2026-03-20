@@ -1,26 +1,67 @@
 ---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
 export interface Props {
   site: {
     name: string;
     url: string;
-    logoSource: string;
     description: string;
+    logoSource: string;
+    author: {
+      name: string;
+      title: string;
+      github: string;
+      linkedin: string;
+    };
+  };
+  page: {
+    title: string;
+    description: string;
+    path: string;
   };
 }
 
-const { site } = Astro.props;
+const { site, page } = Astro.props;
+const url = `${site.url}${page.path}`;
 
-const structuredData: Record<string, any> = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.name,
-  url: site.url,
-  logo: site.url + site.logoSource,
-  description: site.description,
-};
+const graph = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: site.url,
+    description: site.description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: page.title,
+    url,
+    description: page.description,
+    isPartOf: site.url,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    applicationCategory: "GameApplication",
+    operatingSystem: "Web",
+    name: site.name,
+    description: site.description,
+    url: site.url,
+    author: {
+      "@type": "Person",
+      name: site.author.name,
+      sameAs: [site.author.github, site.author.linkedin],
+    },
+  },
+];
 ---
 
 <script
   type="application/ld+json"
-  set:html={JSON.stringify(structuredData)}
+  set:html={JSON.stringify(graph)}
 />

@@ -1,0 +1,15 @@
+# Copyright (c) 2026 bkusuma.
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+node_path: "/logs/"
+label: "/logs"
+access_level: 0
+is_riddle_node: false
+hint_text: "ROOT// Start with chronology. Then distrust the cleanest summary."
+description: "19 entries available. 4 entries marked corrupted."
+status: "visible"
+panel_title: "ROOT// /logs available"
+panel_copy: "Whoever marked some entries corrupted may have been trying to save them."
+cta_label: "OPEN LOG INDEX"
+cta_href: "/logs/"

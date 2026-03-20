@@ -1,0 +1,30 @@
+---
+title: 'Designing a Puzzle State Machine Without Browser Bloat'
+description: 'The directory reveals and witness-token gate use native browser state instead of runtime puzzle code.'
+date: '2026-02-08'
+author: 'bkusuma'
+tags:
+  - astro
+  - css
+  - performance
+---
+{/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/}
+
+The archive uses native anchors, details, HTML validation, and CSS selectors for its first layer of interactivity. That choice is partly aesthetic and partly practical.
+
+## Why avoid runtime logic here
+
+Puzzle interfaces often feel theatrical because every reveal depends on client code. This build goes in the other direction. The page should still feel convincing when viewed as static HTML.
+
+## What the browser already gives you
+
+1. `:target` for directory reveals.
+2. `details` and `summary` for collapsible logs.
+3. `pattern` and `:valid` for the witness token.
+4. `@supports` for legacy fallback messaging.
+
+The result is not anti-JavaScript as ideology. It is a better fit for this specific fiction: a read-only system image that should not feel application-heavy.

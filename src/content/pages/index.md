@@ -1,160 +1,46 @@
 ---
-_schema: default
-title: Astro Component Starter
-description: Build fast, customizable Astro sites with a modern component starter that is easy to edit and maintain.
+title: 'Synching DOT Org'
+description: 'Enter a dead archive that still wants consensus, inspect the seams, and decide what a trustworthy record should preserve.'
 pageSections:
-  - _component: page-sections/heroes/hero-center
-    eyebrow:
-    heading: The Astro Component Starter for building any site
-    subtext: >-
-      Built on web fundamentals. Easy to customize, fast to use, and simple to
-      maintain.
-    buttonSections:
-      - _component: building-blocks/core-elements/button
-        text: Explore Components
-        hideText: false
-        link: /component-docs/
-        iconName: ''
-        iconPosition: before
-        variant: primary
-        size: md
-      - _component: building-blocks/core-elements/button
-        text: View in GitHub
-        hideText: false
-        link: https://github.com/CloudCannon/astro-component-starter
-        iconName: ''
-        iconPosition: before
-        variant: secondary
-        size: md
-    colorScheme: inherit
-    backgroundColor: base
-  - _component: page-sections/features/feature-split
-    eyebrow: Built for Astro
-    heading: Fast, modern, and easy to work with
-    subtext: >-
-      The Component Starter takes full advantage of Astro's zero-JS-by-default
-      approach. You get fast pages, simple routing, and a component system that
-      stays easy to use as your site grows.
-    buttonSections: []
-    imageSource: /src/assets/images/component-docs/website-feature.svg
-    imageAlt: Website Feature
-    imageAspectRatio: none
-    imageRounded: false
-    reverse: false
-    colorScheme: inherit
-    backgroundColor: base
-  - _component: page-sections/features/feature-split
-    eyebrow: CloudCannon Ready
-    heading: Easy visual editing
-    subtext: >-
-      Every component is built to work seamlessly in CloudCannon's Visual
-      Editor. Developers can create and style custom Page Sections with Astro.
-      Editors can click, change, and rearrange content right on the page without
-      touching the code or guessing where anything lives.
-    buttonSections: []
-    imageSource: /src/assets/images/component-docs/website-split.svg
-    imageAlt: Website Split
-    imageAspectRatio: none
-    imageRounded: false
-    reverse: true
-    colorScheme: inherit
-    backgroundColor:
-    paddingVertical: lg
-  - _component: page-sections/features/feature-split
-    eyebrow: Performance
-    heading: Fast by architecture, not by accident
-    subtext: >-
-      Your components render to static HTML, keeping bundles lean and pages
-      instant. Your users get instant page loads. You get a modern developer
-      experience.
-    buttonSections: []
-    imageSource: /src/assets/images/component-docs/website-hero.svg
-    imageAlt: Website Hero
-    imageAspectRatio: none
-    imageRounded: false
-    reverse: false
-    colorScheme: inherit
-    backgroundColor: base
-  - _component: page-sections/features/feature-split
-    eyebrow: Documentation
-    heading: Every component, clearly documented
-    subtext: >-
-      Each component comes with straightforward docs, real examples, full
-      descriptions of every property, and clear guidance without having to dig
-      through source files.
-    buttonSections: []
-    imageSource: /src/assets/images/component-docs/website-documented.svg
-    imageAlt: Website Hero
-    imageAspectRatio: none
-    imageRounded: false
-    reverse: true
-    colorScheme: inherit
-    backgroundColor: base
-  - _component: page-sections/features/feature-grid
-    eyebrow: Principles
-    heading: Built for real-world web projects
-    subtext: No trends. No noise. Just reliability.
-    gap: xl
-    minItemWidth: 280
-    maxItemWidth: 360
-    features:
-      - title: Web fundamentals
-        description: >-
-          Semantic HTML. Lean CSS. JavaScript only when it's needed. The stack
-          is boring by design, and that’s exactly why it works.
-        iconName: cube
-        iconColor: blue
-      - title: Built for speed
-        description: >-
-          Static-rendered, minimal payloads, zero waste. Built to be extremely
-          fast from the first byte.
-        iconName: bolt
-        iconColor: yellow
-      - title: Everything just fits
-        description: >-
-          Simple, predictable components that play nice together. Build bigger
-          pieces without creating a maintenance mess.
-        iconName: puzzle-piece
-        iconColor: green
-      - title: Controlled editing
-        description: >-
-          Enough freedom for editors to move fast. Enough structure for
-          developers to sleep at night.
-        iconName: pencil
-        iconColor: purple
-      - title: Adaptable
-        description: >-
-          Purposefully plain styling. The whole component starter adapts to your
-          designs without a fight.
-        iconName: paint-brush
-        iconColor: pink
-    colorScheme: inherit
-    backgroundColor: surface
-    align: center
-  - _component: page-sections/ctas/cta-center
-    heading: Ready to start building?
-    subtext: >-
-      Browse the complete Astro Component Starter and see live examples of every
-      component in action. All components are ready to use in CloudCannon and
-      are fully customizable.
-    buttonSections:
-      - _component: building-blocks/core-elements/button
-        text: Explore Components
-        hideText: false
-        link: /component-docs/
-        iconName: ''
-        iconPosition: before
-        variant: primary
-        size: md
-      - _component: building-blocks/core-elements/button
-        text: View in GitHub
-        hideText: false
-        link: https://github.com/CloudCannon/astro-component-starter
-        iconName: ''
-        iconPosition: before
-        variant: tertiary
-        size: md
-    colorScheme: dark
-    backgroundColor: surface
-    rounded: false
+  - _component: 'page-sections/terminal/landing-hero'
+    eyebrow: 'NOTICE// fictional archival reconstruction'
+    heading: 'A dead archive is still trying to settle the record.'
+    summary: >-
+      Enter the terminal, inspect the seams, and decide whether truth is cleaner
+      when disagreement survives. This is a browser-native ARG for careful
+      readers, not a hacking simulator.
+    primaryLabel: 'MOUNT ROOT'
+    primaryLink: '/root/'
+    secondaryLabel: 'OPEN FIELD GUIDE'
+    secondaryLink: '/field-guide/'
+    bootLines:
+      - 'ROOT// RECOVERY IMAGE MOUNTED.'
+      - 'ROOT// NODE: SYNCHING.ORG'
+      - 'ROOT// STATUS: DECOMMISSIONED / NOT AT REST'
+      - 'ROOT// LAST CLEAN SHUTDOWN: NONE FOUND'
+      - 'ROOT// H-LAYER: ABSENT'
+      - "kite// if you're seeing this, policy already lost a small fight. start at /root."
+  - _component: 'page-sections/terminal/note-rail'
+    heading: 'Start with the obvious clues.'
+    intro: 'The opening route is meant to be solvable by anyone willing to read closely.'
+    notes:
+      - label: 'You do not need hacks.'
+        body: "Read timestamps, notice naming quirks, and compare visible files against missing ones."
+      - label: 'The H is not decorative.'
+        body: 'People keep "correcting" **Synching** to *Syncing*. That correction is itself evidence.'
+      - label: 'Clean does not mean trustworthy.'
+        body: '"Withheld by consensus" should make you more suspicious than "corrupted".'
 ---
+<!--
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+
+## How to approach the archive
+
+You are not framed as a cinematic intruder. You are a forensic reader mounting a dead system image that still wants closure. Every directory is evidence. Every metadata field is testimony. The site is deliberately static, fast, and quiet so the clues feel authored instead of gamified.
+
+## What counts as progress
+
+Progress comes from sequence, not brute force. Move from `/root/` to `/logs/`, compare what the archive shows against what it apologizes for removing, and keep an eye on anything newer than shutdown. The first unlock is built so a general reader can reach it without outside help.

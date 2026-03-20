@@ -1,131 +1,47 @@
 ---
-import CustomSection from "@builders/custom-section/CustomSection.astro";
-import Bar from "@components/navigation/bar/Bar.astro";
-import Mobile from "@components/navigation/mobile/Mobile.astro";
-import Image from "@core-elements/image/Image.astro";
-import ButtonGroup from "@wrappers/button-group/ButtonGroup.astro";
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
 
-type NavButton = {
-  text?: string;
-  href?: string;
-  [key: string]: unknown;
-};
+export interface Props {
+  logoSource: string;
+  logoAlt?: string;
+  navData?: Array<{ name: string; path: string }>;
+}
 
-const {
-  logoSource,
-  logoAlt = "logo",
-  navData = [],
-  buttonSections = [] as NavButton[],
-  class: className,
-  useDefaultEditableBinding: _useDefaultEditableBinding = false,
-  _component,
-  ...htmlAttributes
-} = Astro.props;
-
-const mobileNavData = [
-  ...navData,
-  ...buttonSections.map((button: NavButton) => ({
-    name: button.text || "Button",
-    path: button.href || "#",
-    children: [],
-  })),
-];
+const { logoSource, logoAlt = "Synching DOT Org", navData = [] } = Astro.props as Props;
 ---
 
-<CustomSection
-  maxContentWidth="2xl"
-  paddingHorizontal="lg"
-  paddingVertical="none"
-  class:list={["main-nav", className]}
-  {...htmlAttributes}
-  useDefaultEditableBinding={false}
->
-  <a href="/">
-    <Image
-      source={logoSource}
-      class="main-nav-logo"
-      alt={logoAlt}
-      useDefaultEditableBinding={false}
-    />
-  </a>
-  <div class="nav-end">
-    <Bar
-      navData={navData}
-      class="desktop-main-nav"
-    />
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a
+      class="site-header__brand"
+      href="/"
+    >
+      <img
+        src={logoSource}
+        alt={logoAlt}
+        width="40"
+        height="40"
+      />
+      <span>
+        <strong>SYNCHING.ORG</strong>
+        <small>INDEX RESTORED WITH LOSS.</small>
+      </span>
+    </a>
 
-    <ButtonGroup
-      direction="row"
-      align="center"
-      class="desktop-button-group"
-      buttonSections={buttonSections}
-      useDefaultEditableBinding={false}
-    />
+    <nav aria-label="Primary navigation">
+      <ul class="site-header__nav">
+        {
+          navData.map((item) => (
+            <li>
+              <a href={item.path}>{item.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
-  <Mobile
-    logoSource={logoSource}
-    logoAlt={logoAlt}
-    navData={mobileNavData}
-    class="mobile-main-nav"
-    useDefaultEditableBinding={false}
-  />
-</CustomSection>
-
-<style is:global>
-  @layer page-sections {
-    .main-nav {
-      background-color: var(--color-bg);
-      padding-block: var(--spacing-md);
-      position: sticky;
-      top: 0;
-      z-index: var(--layer-2);
-
-      .desktop-main-nav,
-      .desktop-button-group.button-group {
-        @container (max-width: 768px) {
-          display: none;
-        }
-      }
-
-      .main-nav-logo {
-        margin-top: 0 !important;
-      }
-
-      .nav-hamburger.mobile-button {
-        @container (min-width: 769px) {
-          display: none;
-        }
-      }
-
-      > .outer-content > .content {
-        align-items: center;
-        container-type: inline-size;
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--spacing-md);
-
-        > a > .image img {
-          height: 1.8em;
-          max-width: min(20em, 100%);
-          width: auto;
-        }
-
-        .button-group {
-          margin-top: 0;
-        }
-      }
-
-      > .outer-content > .content > .nav-end {
-        align-items: center;
-        display: flex;
-        flex-shrink: 0;
-        justify-content: flex-end;
-        margin-left: auto;
-
-        > .button-group {
-          container-type: normal;
-        }
-      }
-    }
-  }
-</style>
+</header>

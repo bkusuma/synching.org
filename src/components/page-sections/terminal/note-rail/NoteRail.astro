@@ -1,0 +1,39 @@
+---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
+import TerminalFrame from "@ui/TerminalFrame.astro";
+import { renderInlineMarkdown } from "@lib/markdown";
+
+export interface Props {
+  heading: string;
+  intro?: string;
+  notes?: Array<{ label: string; body: string }>;
+}
+
+const { heading, intro = "", notes = [] } = Astro.props as Props;
+---
+
+<section class="shell shell--narrow stack-lg">
+  <TerminalFrame
+    path="/notes"
+    title={heading}
+    status="quiet clues / low certainty"
+    compact={true}
+  >
+    {intro && <p>{intro}</p>}
+    <ol class="note-rail">
+      {
+        notes.map((note) => (
+          <li>
+            <h3>{note.label}</h3>
+            <p set:html={renderInlineMarkdown(note.body)} />
+          </li>
+        ))
+      }
+    </ol>
+  </TerminalFrame>
+</section>

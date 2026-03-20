@@ -1,0 +1,29 @@
+---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
+import Page from "@layouts/Page.astro";
+
+Astro.response.status = 403;
+---
+
+<Page
+  title="403 // Security Violation"
+  description="This directory recognizes discovery, not guessing."
+  noindex={true}
+>
+  <section class="shell shell--narrow stack-lg violation-panel">
+    <p class="eyebrow">ROOT// 403 // SECURITY VIOLATION</p>
+    <h1>This directory recognizes discovery, not guessing.</h1>
+    <p>
+      ROOT// You reached a file before the path that justifies it. Re-synch from
+      <a href="/root/">/root</a>.
+    </p>
+    <p class="terminal-copy">
+      CUSTODIAN// Order matters. That is why they tried to automate it.
+    </p>
+  </section>
+</Page>

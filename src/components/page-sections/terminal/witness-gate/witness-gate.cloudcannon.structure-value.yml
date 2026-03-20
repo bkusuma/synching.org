@@ -1,0 +1,22 @@
+# Copyright (c) 2026 bkusuma.
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+label: Witness Gate
+icon: key
+value:
+  _component: page-sections/terminal/witness-gate
+  heading: ROOT// ACCESS DENIED. WITNESS TOKEN REQUIRED.
+  prompt: Enter the subsystem they removed.
+  hint: The H in Synching is not decorative.
+  acceptedHeading: ROOT// WITNESS TOKEN ACCEPTED.
+  acceptedNote: Hidden logs are now visible below.
+  revealLink: /system/h-layer-restored/
+  revealLabel: OPEN TOP SECRET LOGS
+preview:
+  text:
+    - Witness Gate
+  subtext:
+    - key: heading
+_inputs_from_glob:
+  - /src/components/page-sections/terminal/witness-gate/witness-gate.cloudcannon.inputs.yml

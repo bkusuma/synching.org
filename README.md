@@ -1,72 +1,41 @@
-# Astro Component Starter
+<!--
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+# Synching DOT Org
 
-A starter template with 40+ Astro components, each built for visual editing in [CloudCannon](https://cloudcannon.com/). You clone it, you own it. Every component is your source code to modify, extend, or delete.
+Synching DOT Org is a browser-based archival ARG and narrative engine built on the CloudCannon Astro Component Starter. The project keeps the starter's content-first architecture, but replaces the demo site with a decommissioned continuity archive that players explore through directory metadata, sync logs, and CSS-only unlock states.
 
-All the source code and content is yours, it lives in your repository and you decide when (or if) to pull in future improvements from the core repo.
+## What is inside
 
-The design is intentionally unbranded so it can morph into any brand you want. Update CSS variables and the entire site shifts to match your colors, fonts, and identity. Components are built on web fundamentals: vanilla CSS, semantic HTML, and a sprinkling of vanilla JS only when something can't be done with CSS alone. Performance and accessibility are baked in from the start.
+- Static Astro routes for `/`, `/root/`, `/logs/`, `/archive/`, `/field-guide/`, `/why/`, and `/blog/`
+- Content collections for narrative logs and system metadata
+- CloudCannon-friendly page sections that follow the starter's three-file pattern
+- Zero-JS puzzle state for directory reveals and witness-token unlocks
+- A 403 failure route for direct navigation to withheld material
+- A legacy fallback mode for browsers without `:has()` support
 
-## Quick Start
+## Build notes
+
+The site preserves the starter's content architecture and editing flow. Styling is implemented with native CSS tokens rather than introducing a new Tailwind dependency layer, which keeps the shipped runtime lean and avoids changing the starter's build surface in an offline environment.
+
+## Commands
 
 ```bash
-npx create-astro-component-starter my-site-name
-cd my-site-name
-npm run dev
+npm ci
+npm run build
+npm run qa
 ```
 
-Your site is now running at `http://localhost:4321`.
+## Editing model
 
-This command scaffolds the latest starter into a local project folder, sets the starter repo as `upstream`, and installs dependencies automatically.
+- Page layouts and route-level composition live in `src/content/pages`
+- Narrative logs live in `src/logs`
+- System node metadata lives in `src/system_metadata`
+- Reusable page sections live in `src/components/page-sections/terminal`
+- Atomic ARG UI components live in `src/components/ui`
 
-**Make your first change:** Open `src/content/pages/index.md`, change the hero heading, and watch it update in your browser.
+## Licensing
 
-## What You'll See
-
-- **Your site** at [localhost:4321](http://localhost:4321), a fully working demo with pages, blog, and navigation
-- **Component docs** at [localhost:4321/component-docs/](http://localhost:4321/component-docs/), documentation, examples, and a visual builder for every component
-
-## The Three-File Pattern
-
-Every component in this starter ships with three files. This is what makes the system work: developers build components, editors visually manage content.
-
-```
-src/components/.../button/
-├── Button.astro                          # The component
-├── button.cloudcannon.inputs.yml         # What editors see and can change
-└── button.cloudcannon.structure-value.yml # Defaults and picker metadata
-```
-
-## Key Directories
-
-```
-src/
-├── components/          # All 40+ components (yours to edit)
-│   ├── building-blocks/ # Core UI: buttons, headings, forms, layout wrappers
-│   ├── page-sections/   # Full-width sections: heroes, features, CTAs
-│   └── navigation/      # Header, footer, mobile nav
-├── content/             # Your pages and blog posts (Markdown/MDX)
-├── styles/              # Design tokens, themes, base styles
-│   ├── variables/       # Colors, fonts, spacing, widths
-│   └── themes/          # Light and dark theme definitions
-└── component-docs/   # Built-in docs (can be excluded from production builds)
-```
-
-## Dev and Build Commands
-
-| Command                      | Description                                       |
-| ---------------------------- | ------------------------------------------------- |
-| `npm run dev`                | Start the development server                      |
-| `npm run build`              | Build for production (component docs excluded)    |
-| `npm run build:with-library` | Build for production with component docs included |
-
-## Prerequisites
-
-- Node.js >= 24.0.0
-
-## Learn More
-
-Head to the [component docs](http://localhost:4321/component-docs/) in your dev server for a guided tour, examples for every component, and a visual component builder.
-
-## License
-
-MIT
+New development in this repository is provided under MPL 2.0. The project originated from the CloudCannon Astro Component Starter, which is MIT-licensed upstream. See `UPSTREAM_NOTICE.md`.

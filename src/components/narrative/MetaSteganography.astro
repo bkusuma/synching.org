@@ -1,0 +1,45 @@
+---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
+export interface Props {
+  visible: string;
+  hidden: string;
+}
+
+function encodeHiddenPayload(visible: string, hidden: string) {
+  const binary = Array.from(new TextEncoder().encode(hidden))
+    .map((value) => value.toString(2).padStart(8, "0"))
+    .join("");
+
+  const zeroWidthZero = "‌";
+  const zeroWidthOne = "‍";
+  const visibleChars = Array.from(visible);
+  let output = "";
+
+  visibleChars.forEach((character, index) => {
+    output += character;
+    if (index < binary.length) {
+      output += binary[index] === "1" ? zeroWidthOne : zeroWidthZero;
+    }
+  });
+
+  if (binary.length > visibleChars.length) {
+    output += binary
+      .slice(visibleChars.length)
+      .split("")
+      .map((bit) => (bit === "1" ? zeroWidthOne : zeroWidthZero))
+      .join("");
+  }
+
+  return output;
+}
+
+const { visible, hidden } = Astro.props as Props;
+const payload = encodeHiddenPayload(visible, hidden);
+---
+
+<p class="copy-clue" data-hidden-note="copy this line if the archive feels too clean">{payload}</p>

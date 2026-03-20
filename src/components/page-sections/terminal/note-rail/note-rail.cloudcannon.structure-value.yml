@@ -1,0 +1,20 @@
+# Copyright (c) 2026 bkusuma.
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+label: Note Rail
+icon: list
+value:
+  _component: page-sections/terminal/note-rail
+  heading: Clue rail
+  intro: Small cues that keep the path legible.
+  notes:
+    - label: First clue
+      body: The H in Synching matters.
+preview:
+  text:
+    - Note Rail
+  subtext:
+    - key: heading
+_inputs_from_glob:
+  - /src/components/page-sections/terminal/note-rail/note-rail.cloudcannon.inputs.yml

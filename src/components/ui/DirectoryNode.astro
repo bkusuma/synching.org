@@ -1,0 +1,33 @@
+---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
+import StatusBadge from "@ui/StatusBadge.astro";
+
+export interface Props {
+  path: string;
+  label?: string;
+  description?: string;
+  hint?: string;
+  status?: string;
+  anchorId?: string;
+}
+
+const { path, label = path, description = "", hint = "", status = "visible", anchorId } = Astro.props as Props;
+const href = anchorId ? `#${anchorId}` : path;
+---
+
+<li class="directory-node">
+  <a
+    class="directory-node__link"
+    href={href}
+  >
+    <span class="directory-node__path">{label}</span>
+    <StatusBadge status={status} />
+  </a>
+  {description && <p>{description}</p>}
+  {hint && <p class="meta-line">{hint}</p>}
+</li>

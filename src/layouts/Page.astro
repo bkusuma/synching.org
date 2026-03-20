@@ -1,9 +1,14 @@
 ---
+/*
+Copyright (c) 2026 bkusuma.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+*/
+
 import Footer from "@components/navigation/footer/Footer.astro";
 import MainNavigation from "@components/navigation/main-nav/MainNav.astro";
 import MainComponent from "@components/utils/MainComponent.astro";
-import footerData from "@data/footer.json";
-import mainNavData from "@data/mainNav.json";
+import site from "@data/site";
 import Layout from "@layouts/BaseLayout.astro";
 
 import type { ContentBlock } from "../types";
@@ -22,20 +27,10 @@ type Props = {
   keywords?: string[];
   image?: string;
   canonical?: string;
-  mainNav?: Record<string, unknown>;
-  footer?: Record<string, unknown>;
+  noindex?: boolean;
 };
 
-const {
-  frontmatter,
-  title: titleProp,
-  description: descriptionProp,
-  keywords: keywordsProp,
-  image: imageProp,
-  canonical: canonicalProp,
-  mainNav = mainNavData,
-  footer = footerData,
-} = Astro.props as Props;
+const { frontmatter, title: titleProp, description: descriptionProp, keywords: keywordsProp, image: imageProp, canonical: canonicalProp, noindex = false } = Astro.props as Props;
 
 const title = frontmatter?.title ?? titleProp ?? "";
 const description = frontmatter?.description ?? descriptionProp;
@@ -51,10 +46,18 @@ const sections = frontmatter?.pageSections ?? [];
   keywords={keywords}
   image={image}
   canonical={canonical}
+  noindex={noindex}
 >
-  <MainNavigation {...mainNav} />
+  <MainNavigation
+    logoSource={site.logoSource}
+    logoAlt={site.shortName}
+    navData={site.mainNav}
+  />
 
-  <main>
+  <main
+    id="main-content"
+    class="site-main"
+  >
     {
       sections.length > 0 && (
         <div
@@ -68,5 +71,6 @@ const sections = frontmatter?.pageSections ?? [];
     }
     <slot />
   </main>
-  <Footer {...footer} />
+
+  <Footer />
 </Layout>
